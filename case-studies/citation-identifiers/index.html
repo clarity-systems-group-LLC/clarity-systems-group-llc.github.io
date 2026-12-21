@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="An independent case study of a missing DOI in Ruby CFF, a controlled test in Benchmark Critique and an archive comparison on a first-party release.">
+    <meta name="description" content="A local test caught a one-digit DOI change that 131 tests missed. Benchmark Critique merged the check. See the results alongside a separate Ruby CFF example.">
     <link rel="canonical" href="https://claritysystemsgroupllc.com/case-studies/citation-identifiers/">
     <title>The DOI was there. The citation lost it. | Clarity Systems Group LLC</title>
     <link rel="stylesheet" href="../../assets/css/site.css">
@@ -34,6 +34,7 @@
                     <a class="button primary" href="../../downloads/CSG_Case_Study_The_Missing_DOI.pdf">Download case study (PDF)</a>
                     <a class="button secondary" href="../../research-release/">See the two checks</a>
                 </div>
+                <p class="small">Updated <time datetime="2026-12-21">December 21, 2026</time>. <a href="#benchmark-critique">Benchmark Critique merged the citation check.</a></p>
             </div>
         </section>
         <section class="section">
@@ -52,19 +53,26 @@
                 <p>We also checked a <a href="https://github.com/citation-file-format/ruby-cff/blob/5dd0a83932a71b3a341b1f726f2a555f8489c877/test/files/formatter/preferred-citation-no-issue.cff">project example</a> with a paper and software. Selecting the software through the index restored its GitHub link. Selecting the paper preserved its original citation. At the time of the study, the proposed fix for <a href="https://github.com/citation-file-format/ruby-cff/issues/41">issue 41</a> had been tested locally and had not been submitted.</p>
             </div>
         </section>
-        <section class="section section-muted">
+        <section class="section section-muted" id="benchmark-critique" aria-labelledby="benchmark-title" style="scroll-margin-top: 10rem">
             <div class="container narrow">
                 <p class="eyebrow">02 / Benchmark Critique</p>
-                <h2>Would a one-digit error get through?</h2>
-                <p>The original README, downloadable citation and website agreed. In a disposable local copy, we changed one digit of the DOI on the website. The existing tests still passed.</p>
+                <h2 id="benchmark-title">From local verification to external acceptance</h2>
+                <p>The citation in Benchmark Critique’s README matched the downloadable BibTeX file and the entry on its website. The <a href="https://github.com/P-r-e-m-i-u-m/benchmark-critique-diffusion-protocol/issues/2">maintainer’s original issue</a> asked how to catch a future edit that changed just one copy.</p>
+                <p>In a local copy of the website, we changed only the last digit of the DOI in the “Copy BibTeX” entry. The correct DOI still appeared elsewhere on the page. All 131 existing tests passed. The altered citation never went live.</p>
                 <table>
-                    <thead><tr><th scope="col">Local input</th><th scope="col">Original tests</th><th scope="col">With new check</th></tr></thead>
+                    <caption class="small">Local results reported by the contributor on Python 3.12.16</caption>
+                    <thead><tr><th scope="col">Local input</th><th scope="col">Original tests</th><th scope="col">Revised tests</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Unchanged</th><td>131 passed</td><td>133 passed</td></tr>
+                        <tr><th scope="row">Original citation</th><td>131 passed</td><td>133 passed</td></tr>
                         <tr><th scope="row">One digit changed</th><td>131 passed</td><td>132 passed, 1 failed as intended</td></tr>
                     </tbody>
                 </table>
-                <p>The new test identified the file, field and unexpected value. The changed DOI never went live. <a href="https://github.com/P-r-e-m-i-u-m/benchmark-critique-diffusion-protocol/pull/32">Pull request 32</a> was open as of this review.</p>
+                <p>The new test flagged the website file and the DOI field. With the original citation, Brendon R. Coleman <a href="https://github.com/P-r-e-m-i-u-m/benchmark-critique-diffusion-protocol/pull/32">reported in pull request #32</a> that all 133 tests passed on both Python 3.12.16 and 3.13.5. Checksums matched for all 27 research files.</p>
+                <h3>What the maintainer accepted</h3>
+                <p>On <time datetime="2026-12-21">December 21, 2026</time>, the <a href="https://github.com/P-r-e-m-i-u-m/benchmark-critique-diffusion-protocol/pull/32#issuecomment-7919090368">maintainer acknowledged the AI assistance</a> and said they would merge the contribution. GitHub records the <a href="https://github.com/P-r-e-m-i-u-m/benchmark-critique-diffusion-protocol/commit/ad9629edfd342eaa0d217bc1244f85e10e9544c1">merge into the main branch</a> later that day.</p>
+                <p>Coleman used Research Release to verify and package the contribution. The patch changed one test file, preserved the existing checks and added no dependencies. It excluded the Research Release workflow.</p>
+                <p>Before each release, the team can now run its usual tests to check that the citation readers copy matches the one they download. The tests also check the DOI and Zenodo record links in the project files.</p>
+                <p class="small">This was an independent, unpaid contribution. The merge confirms acceptance of the tests. It implies no endorsement of Clarity Systems Group or Research Release and does not validate the research findings.</p>
             </div>
         </section>
         <section class="section">
