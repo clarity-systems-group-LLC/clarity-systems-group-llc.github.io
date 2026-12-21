@@ -1,0 +1,38 @@
+/* Research Release Verification */
+.rr { overflow-wrap: anywhere; }
+.rr .page-hero { padding: clamp(2.6rem, 6vw, 5.2rem) 0; }
+.rr .page-hero h1 { font-size: clamp(2.35rem, 5.35vw, 4.45rem); max-width: 19ch; text-wrap: balance; }
+.rr h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); }
+.rr p, .rr li { max-width: 70ch; }
+.rr .lead { margin-bottom: 0; }
+.rr .section { padding: clamp(2.5rem, 5vw, 4.25rem) 0; }
+.rr .offer { display: grid; grid-template-columns: 1fr minmax(0, 2fr); gap: 2.4rem; }
+.rr .price { margin: 0.55rem 0 0; color: var(--accent-dark); font-size: 2.65rem; font-weight: 800; line-height: 1.2; }
+.rr .side p:last-child { font-size: 0.97rem; color: var(--muted); }
+.rr .body > :first-child { margin-top: 0; }
+.rr .body > :last-child { margin-bottom: 0; }
+.rr .actions { margin-top: 1.5rem; }
+.rr li + li { margin-top: 0.55rem; }
+.rr .sample { margin: 1.75rem 0; padding: clamp(1.1rem, 4vw, 2rem); background: var(--accent-dark); color: white; border-radius: var(--radius); }
+.rr .sample strong { color: #aee8d4; display: block; letter-spacing: .13em; font-size: .78rem; text-transform: uppercase; }
+.rr .sample p { margin: .4rem 0 1.2rem; font-size: 1.08rem; }
+.rr .sample p:last-child { margin-bottom: 0; }
+.rr .sample code { color: #b4efdb; }
+.rr .small { font-size: .95rem; color: var(--muted); }
+.rr a:focus-visible { outline: 3px solid #9f6114; outline-offset: 4px; }
+.rr table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; }
+.rr th, .rr td { text-align: left; padding: .78rem .55rem; border-bottom: 1px solid var(--border); }
+.rr thead th { background-color: var(--accent-soft); color: var(--accent-dark); }
+.rr .button { text-align: center; }
+@media (max-width: 670px) {
+  .rr .offer { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .rr .side p { margin: .3rem 0; }
+  .rr .price { font-size: 2.05rem; }
+  .rr th, .rr td { padding: .6rem .32rem; font-size: .91rem; }
+  .rr .actions .button { width: 100%; }
+  .rr .page-hero h1 { font-size: clamp(2rem, 9.25vw, 3.2rem); }
+}
+
+.rr .contact-email { margin: 1.4rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); font-weight: 700; }
+.rr .privacy-copy h2:not(:first-child), .rr .rights-heading { margin-top: 2.5rem; }
+.rr .privacy-copy p { max-width: 72ch; }
